@@ -1,0 +1,32 @@
+@model PracticaZR.Models.Enrollment
+
+@{
+    ViewData["Title"] = "Eliminar Inscripción";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h4>¿Estás seguro que quieres eliminar esta inscripción?</h4>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Id</dt>
+        <dd class="col-sm-10">@Model.Id</dd>
+
+        <dt class="col-sm-2">Fecha</dt>
+        <dd class="col-sm-10">@Model.EnrollmentDate.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-2">Estudiante</dt>
+        <dd class="col-sm-10">@Model.Student?.Name</dd>
+
+        <dt class="col-sm-2">Curso</dt>
+        <dd class="col-sm-10">@Model.Course?.Name</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

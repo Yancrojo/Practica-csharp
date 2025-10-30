@@ -1,0 +1,43 @@
+@model PracticaZR.Models.Enrollment
+
+@{
+    ViewData["Update"] = "Editar Inscripción";
+}
+
+<h2>@ViewData["Update"]</h2>
+
+<form asp-action="Update" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="EnrollmentDate"></label>
+        <input asp-for="EnrollmentDate" class="form-control" type="date" />
+        <span asp-validation-for="EnrollmentDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="StudentId">Estudiante</label>
+        <select asp-for="StudentId" class="form-control" asp-items="(IEnumerable<SelectListItem>)ViewBag.Students">
+            <option value="">-- Seleccionar estudiante --</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CourseId">Curso</label>
+        <select asp-for="CourseId" class="form-control" asp-items="(IEnumerable<SelectListItem>)ViewBag.Courses">
+            <option value="">-- Seleccionar curso --</option>
+        </select>
+        <span asp-validation-for="CourseId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
